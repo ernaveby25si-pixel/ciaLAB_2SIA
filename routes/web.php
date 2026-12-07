@@ -59,3 +59,11 @@ Route::group(['middleware' => ['checkislogin']], function () {
 Route::get('/login', [AuthController::class, 'index'])->name('auth.index');
 Route::get('/auth/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
+
+Route::get('/auth/redirect-google',
+    [AuthController::class, 'redirectToGoogle']
+)->name('redirect.google');
+
+Route::get('/google/callback',
+    [AuthController::class, 'handleGoogleCallback']
+)->name('google.callback');
